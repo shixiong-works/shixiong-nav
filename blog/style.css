@@ -7,11 +7,11 @@ header{padding:48px 0 28px;border-bottom:1px solid var(--line)}
 .tagline{color:var(--muted);margin-top:6px;font-size:14px}
 nav{margin-top:18px;font-size:14px}nav a{color:var(--accent);text-decoration:none;margin-right:18px}
 main{padding:32px 0 56px}
-.post{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin-bottom:16px;text-decoration:none;color:inherit}
+.post{display:block;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin-bottom:10px;text-decoration:none;color:inherit}
 .post:hover{border-color:var(--accent)}
-.post h2{margin:0 0 6px;font-size:20px}
-.post .date{color:var(--muted);font-size:13px}
-.post p{margin:8px 0 0;color:#3c4048}
+.post h2{margin:0 0 3px;font-size:17px;line-height:1.45}
+.post .date{color:var(--muted);font-size:12px;line-height:1.5}
+.post p{margin:4px 0 0;color:#3c4048;font-size:14px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 article h1{font-size:30px;line-height:1.4;margin:8px 0}
 article .date{color:var(--muted);font-size:14px;margin-bottom:24px}
 article p{margin:0 0 18px}
@@ -21,7 +21,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);f
 footer a{color:var(--accent);text-decoration:none}
 @media(prefers-color-scheme:dark){:root{--bg:#17191d;--ink:#e8e6e0;--muted:#9a9da3;--line:#2c2f36;--card:#1e2126}.post p{color:#c9cbd0}}
 
-.meta{color:var(--muted);font-size:13px}
+.meta{color:var(--muted);font-size:12px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .video{border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:24px 0;background:var(--card)}
 .video .vlabel{color:var(--accent);font-size:13px;letter-spacing:.1em}
 .video a{color:inherit;font-weight:600;text-decoration:none}
@@ -32,7 +32,7 @@ figcaption{color:var(--muted);font-size:13px;text-align:center;margin-top:8px}
 @media(prefers-color-scheme:dark){.feedback{color:#c9cbd0}}
 
 .banner{width:100%;border-radius:12px;border:1px solid var(--line);margin-bottom:20px;display:block}
-.section{font-size:15px;letter-spacing:.15em;color:var(--accent);margin:36px 0 16px}
+.section{font-size:15px;letter-spacing:.15em;color:var(--accent);margin:26px 0 10px}
 .section:first-child{margin-top:0}
 .platform{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:16px}
 .p-banner{width:100%;border-radius:8px;display:block;margin-bottom:16px}
@@ -58,3 +58,5 @@ figcaption{color:var(--muted);font-size:13px;text-align:center;margin-top:8px}
 .backbtn{display:inline-block;padding:12px 22px;border:1.5px solid var(--accent);border-radius:999px;color:var(--accent);background:var(--card);text-decoration:none;font-size:16px;font-weight:700;line-height:1.4;min-height:48px}
 .backbtn:hover,.backbtn:active{background:var(--accent);color:#fff}
 .backrow-foot{margin:36px 0 0}
+
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13px;line-height:1.6}
