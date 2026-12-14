@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>拾雄导航 · shixiong Nav</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f5f7;
+        --surface: #ffffff;
+        --surface-2: #eceef1;
+        --ink: #17191d;
+        --ink-2: #5c6470;
+        --ink-3: #98a0ac;
+        --line: rgba(23, 25, 29, 0.08);
+        --accent: #0066d6;
+        --shadow: 0 1px 2px rgba(23, 25, 29, 0.05), 0 10px 30px -12px rgba(23, 25, 29, 0.12);
+        --shadow-lg: 0 2px 4px rgba(23, 25, 29, 0.06), 0 24px 48px -16px rgba(23, 25, 29, 0.22);
+        --radius-lg: 22px;
+        --radius-md: 16px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a0b0e;
+          --surface: #16181e;
+          --surface-2: #1e2129;
+          --ink: #f2f3f6;
+          --ink-2: #a6adb9;
+          --ink-3: #6d7480;
+          --line: rgba(255, 255, 255, 0.09);
+          --accent: #4da3ff;
+          --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+          --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.45), 0 24px 48px -16px rgba(0, 0, 0, 0.7);
+        }
+      }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Manrope", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      button, input { font: inherit; }
+      button, .back-btn { min-height: 2.75rem; }
+      a { color: inherit; }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px) 72px; }
+
+      .topbar {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        padding: 20px 0 6px;
+      }
+      .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.01em; }
+      .brand .mark {
+        width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center;
+        background: var(--ink); color: var(--bg); font-size: 15px; font-weight: 800;
+        font-family: "Manrope", sans-serif;
+      }
+      .brand .b-cn { font-size: 17px; }
+      .brand .b-en { font-size: 12px; font-weight: 700; letter-spacing: 0.22em; color: var(--ink-2); text-transform: uppercase; }
+      .topstat { font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+      .topstat b { color: var(--ink); font-weight: 700; }
+
+      .hero { padding: clamp(26px, 5vw, 52px) 0 8px; }
+      .hero h1 {
+        margin: 0; font-size: clamp(34px, 6vw, 54px); font-weight: 900; letter-spacing: 0.01em; line-height: 1.15;
+      }
+      .hero h1 .en {
+        display: block; margin-top: 10px;
+        font-family: "Manrope", sans-serif; font-size: clamp(13px, 2vw, 16px); font-weight: 700;
+        letter-spacing: 0.34em; text-transform: uppercase; color: var(--ink-3);
+      }
+      .hero p { margin: 16px 0 0; max-width: 34em; color: var(--ink-2); font-size: 15.5px; }
+      .searchbox {
+        margin-top: 26px; display: flex; align-items: center; gap: 10px;
+        background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+        padding: 6px; box-shadow: var(--shadow); max-width: 640px;
+      }
+      .searchbox input {
+        flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink);
+        font-size: 16.5px; padding: 10px 2px; outline: none;
+      }
+      .searchbox input::placeholder { color: var(--ink-3); }
+      .engine-toggle { display: flex; flex: none; background: var(--surface-2); border-radius: 999px; padding: 3px; gap: 2px; }
+      .engine-btn {
+        border: 0; cursor: pointer; background: transparent; color: var(--ink-2);
+        border-radius: 999px; padding: 7px 15px; font-size: 13.5px; font-weight: 700; min-height: 38px;
+      }
+      .engine-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(23, 25, 29, 0.18); }
+      .search-go {
+        flex: none; border: 0; cursor: pointer; background: var(--ink); color: var(--bg);
+        border-radius: 999px; padding: 10px 24px; font-size: 15px; font-weight: 700; min-height: 44px;
+      }
+
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+      .chip {
+        display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 999px; padding: 8px 16px; font-size: 13.5px; font-weight: 500;
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+      }
+      .chip .dot { width: 7px; height: 7px; border-radius: 99px; }
+      .chip:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+
+      .sec-label { display: flex; align-items: baseline; gap: 12px; margin: 40px 0 18px; }
+      .sec-label h2 { margin: 0; font-size: 20px; font-weight: 800; }
+      .sec-label .en { font-size: 11.5px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-3); }
+      .sec-label .count { margin-left: auto; font-size: 13px; color: var(--ink-2); }
+
+      .cat-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(248px, 1fr)); }
+      .cat-card {
+        position: relative; text-align: left; cursor: pointer; width: 100%;
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg);
+        padding: 24px 24px 20px; box-shadow: var(--shadow); color: var(--ink);
+        transition: transform 0.22s ease, box-shadow 0.22s ease;
+        display: flex; flex-direction: column; min-height: 196px;
+      }
+      .cat-card:hover { transform: translateY(-4px) scale(1.012); box-shadow: var(--shadow-lg); }
+      .cat-ico { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; margin-bottom: 18px; }
+      .cat-ico svg { width: 27px; height: 27px; }
+      .cat-cn { font-size: 21px; font-weight: 800; line-height: 1.25; }
+      .cat-en { margin-top: 3px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-3); }
+      .cat-desc { margin-top: 10px; font-size: 13.5px; color: var(--ink-2); line-height: 1.5; }
+      .cat-foot { margin-top: auto; padding-top: 18px; display: flex; align-items: center; justify-content: space-between; }
+      .cat-count { font-size: 13px; color: var(--ink-2); font-weight: 600; }
+      .cat-count b { color: var(--ink); font-size: 15px; }
+      .cat-arrow { width: 32px; height: 32px; border-radius: 99px; display: grid; place-items: center; background: var(--surface-2); color: var(--ink-2); }
+
+      .back-btn {
+        display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 999px; padding: 9px 18px 9px 14px; font-size: 14px; font-weight: 600;
+        box-shadow: var(--shadow); transition: transform 0.18s ease;
+      }
+      .back-btn:hover { transform: translateY(-1px); }
+      .detail-head { margin: 26px 0 6px; display: flex; align-items: flex-start; gap: 18px; }
+      .detail-head .cat-ico { margin: 0; flex: none; width: 60px; height: 60px; border-radius: 18px; }
+      .detail-head .cat-ico svg { width: 30px; height: 30px; }
+      .detail-head h2 { margin: 0; font-size: clamp(26px, 4.5vw, 34px); font-weight: 900; line-height: 1.2; }
+      .detail-head .en { margin-top: 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ink-3); }
+      .detail-head p { margin: 8px 0 0; color: var(--ink-2); font-size: 14.5px; max-width: 40em; }
+
+      .spot-card {
+        position: relative; margin-top: 22px; display: flex; gap: 15px; align-items: center; flex-wrap: wrap;
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md);
+        padding: 18px; box-shadow: var(--shadow);
+      }
+      .spot-badge {
+        position: absolute; top: -9px; right: 16px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+        color: var(--bg); background: var(--ink); border-radius: 999px; padding: 2px 10px;
+      }
+      .spot-desc { margin-top: 4px; font-size: 13.5px; color: var(--ink-2); line-height: 1.6; display: block; }
+      .spot-desc b { color: var(--ink); }
+      .spot-code {
+        font-family: "Manrope", sans-serif; font-weight: 800; letter-spacing: 0.1em; color: var(--ink);
+        background: var(--surface-2); border-radius: 8px; padding: 2px 10px; white-space: nowrap;
+      }
+      .spot-copy {
+        flex: none; margin-left: auto; border: 0; cursor: pointer; background: var(--ink); color: var(--bg);
+        border-radius: 999px; padding: 9px 20px; font-size: 13.5px; font-weight: 700; min-height: 42px;
+      }
+
+      .item-grid { display: grid; gap: 14px; margin-top: 24px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+      .item-card {
+        display: flex; gap: 15px; align-items: flex-start; text-decoration: none;
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md);
+        padding: 18px; box-shadow: var(--shadow);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      a.item-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+      .mono {
+        flex: none; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center;
+        font-family: "Manrope", "Noto Sans SC", sans-serif; font-weight: 800; font-size: 19px;
+      }
+      .item-main { flex: 1; min-width: 0; }
+      .item-name { font-size: 16.5px; font-weight: 700; line-height: 1.3; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+      .item-name .sub { font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
+      .item-desc { margin-top: 4px; font-size: 13.5px; color: var(--ink-2); line-height: 1.55; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .item-tags { margin-top: 9px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+      .tag { font-size: 11.5px; font-weight: 600; color: var(--ink-2); background: var(--surface-2); border-radius: 999px; padding: 3px 10px; }
+      .tag.cat-tag { color: var(--ink); }
+      .badge { font-size: 11px; font-weight: 700; border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+      .badge.free { color: #178a4c; background: rgba(23, 138, 76, 0.12); }
+      .badge.card { color: #b45309; background: rgba(180, 83, 9, 0.13); }
+      .badge.reg { color: var(--accent); background: rgba(77, 163, 255, 0.14); }
+      .badge.ver { color: var(--ink-2); background: var(--surface-2); }
+      @media (prefers-color-scheme: dark) {
+        .badge.free { color: #43c273; }
+        .badge.card { color: #eda93f; }
+      }
+
+      .quick { margin-top: 24px; max-width: 640px; }
+      .quick-head { display: flex; align-items: center; gap: 10px; }
+      .quick-title { font-size: 13px; font-weight: 800; letter-spacing: 0.04em; }
+      .quick-head .en { font-size: 10.5px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); }
+      .lucky-btn {
+        margin-left: auto; display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 700; min-height: 38px;
+        box-shadow: var(--shadow); transition: transform 0.18s ease;
+      }
+      .lucky-btn:hover { transform: translateY(-1px); }
+      .lucky-btn svg { width: 15px; height: 15px; }
+      .quick-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .quick-link {
+        display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 999px; padding: 6px 14px 6px 7px; font-size: 13.5px; font-weight: 600;
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+      }
+      .quick-link:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+      .quick-link .qmono {
+        width: 24px; height: 24px; border-radius: 99px; display: grid; place-items: center;
+        font-family: "Manrope", "Noto Sans SC", sans-serif; font-weight: 800; font-size: 12px;
+      }
+
+      .group-label { display: flex; align-items: baseline; gap: 10px; margin: 32px 0 0; }
+      .group-label h3 { margin: 0; font-size: 16.5px; font-weight: 800; }
+      .group-label .en { font-size: 10.5px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); }
+      .group-label .count { margin-left: auto; font-size: 12.5px; color: var(--ink-2); }
+      .item-grid.group-grid { margin-top: 14px; }
+      .item-arrow { flex: none; color: var(--ink-3); margin-top: 3px; }
+
+      .slot-card {
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
+        border: 1.5px dashed var(--line); border-radius: var(--radius-md); padding: 22px 16px;
+        color: var(--ink-3); text-align: center; min-height: 104px; background: transparent;
+      }
+      .slot-card .plus { width: 34px; height: 34px; border-radius: 99px; border: 1.5px dashed var(--line); display: grid; place-items: center; font-size: 18px; }
+      .slot-card .s-cn { font-size: 14px; font-weight: 600; color: var(--ink-2); }
+      .slot-card .s-en { font-size: 10.5px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; }
+
+      .empty-note {
+        margin-top: 24px; padding: 44px 24px; text-align: center; color: var(--ink-2);
+        border: 1.5px dashed var(--line); border-radius: var(--radius-md); font-size: 15px;
+      }
+      .empty-note .en { display: block; margin-top: 6px; font-size: 11.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-3); font-weight: 700; }
+
+      footer {
+        margin-top: 64px; padding-top: 22px; border-top: 1px solid var(--line);
+        display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between;
+        font-size: 12.5px; color: var(--ink-3);
+      }
+      footer .en { letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; }
+
+      .view { animation: rise 0.32s ease both; }
+      @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+      @media (prefers-reduced-motion: reduce) {
+        .view { animation: none; }
+        .cat-card, .item-card, .chip, .back-btn, .quick-link, .lucky-btn { transition: none; }
+        .cat-card:hover, a.item-card:hover, .quick-link:hover, .lucky-btn:hover { transform: none; }
+      }
+
+      @media (max-width: 640px) {
+        .cat-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+        .cat-card { padding: 18px 16px 14px; min-height: 168px; border-radius: 18px; }
+        .cat-ico { width: 44px; height: 44px; border-radius: 13px; margin-bottom: 12px; }
+        .cat-ico svg { width: 22px; height: 22px; }
+        .cat-cn { font-size: 17.5px; }
+        .cat-desc { font-size: 12.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .item-grid { grid-template-columns: 1fr; }
+        .engine-btn { padding: 6px 11px; font-size: 12.5px; }
+        .search-go { padding: 10px 17px; }
+        .topstat { display: none; }
+        .sec-label { flex-wrap: wrap; row-gap: 2px; }
+        .sec-label h2 { white-space: nowrap; }
+        .detail-head .cat-ico { width: 50px; height: 50px; border-radius: 15px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <div class="brand">
+          <span class="mark">K</span>
+          <span class="b-cn">基石</span>
+          <span class="b-en">Keystone</span>
+        </div>
+        <div class="topstat" id="topstat"></div>
+      </header>
+
+      <main id="app"></main>
+
+      <footer>
+        <span>资源收集自公开网络，版权归原作者 · 仅作导航索引</span>
+        <span class="en">shixiong Nav — Collected from the open web</span>
+      </footer>
+    </div>
+    <script>
+      var ICONS = {
+        search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>',
+        play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10.5 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg>',
+        music: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11.5"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/></svg>',
+        spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8L19 21.5l-.8-2.2-2.2-.8 2.2-.8z"/></svg>',
+        cpu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="10" y="10" width="4" height="4" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg>',
+        nodes: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="12" cy="18" r="2.6"/><path d="M8.3 7.3 10.4 16M15.7 7.3 13.6 16M8.6 6h6.8"/></svg>',
+        globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9S14.5 18.5 12 21c-2.5-2.5-3.8-5.6-3.8-9S9.5 5.5 12 3z"/></svg>',
+        cloud: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18.5h10a4 4 0 0 0 .8-7.9A6 6 0 0 0 6.2 12 3.6 3.6 0 0 0 7 18.5z"/></svg>',
+        terminal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="m7 9.5 3 3-3 3M12.5 15.5H17"/></svg>',
+        clapper: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9.5" width="18" height="10" rx="2.5"/><path d="M3.5 9.5 4.6 4.8a2 2 0 0 1 2.4-1.5l12 2.6a2 2 0 0 1 1.5 2.4l-.3 1.2M8 5.2l2.3 4M13 6l2.3 3.9M18 7.2l1.9 3"/></svg>',
+        wrench: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.2 4.2 0 0 1 5.6-3.9L17.6 5l1.5 1.5 2.3-2.3a4.2 4.2 0 0 1-5.4 5.2l-7.7 7.7a2 2 0 0 1-2.8-2.8l7.7-7.7c.4-.2.9-.3 1.5-.3z"/></svg>',
+        flag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>',
+        radar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12 17.8 6.2"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>',
+        arrow: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>',
+        chev: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>',
+        back: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>',
+        shuffle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>'
+      };
+
+      var CATS = [
+        { id: "video", cn: "视频", en: "Video", icon: "play", hue: "#dc2626",
+          desc: "只收两个视频站，精不在多",
+          items: [
+            { n: "YouTube", s: "油管", d: "全球最大的视频平台，教程与长视频都在这里", u: "https://www.youtube.com", t: ["视频"] },
+            { n: "TikTok", s: "国际版抖音", d: "国际版短视频平台", u: "https://www.tiktok.com", t: ["短视频"] }
+          ] },
+        { id: "music", cn: "音乐", en: "Music", icon: "music", hue: "#db2777",
+          desc: "听歌的地方，国内外各取所需",
+          items: [
+            { n: "Spotify", s: "", d: "全球主流音乐流媒体，歌单生态最强", u: "https://open.spotify.com", t: ["流媒体"] },
+            { n: "YouTube Music", s: "", d: "YouTube 旗下音乐服务，曲库跟着视频走", u: "https://music.youtube.com", t: ["流媒体"] },
+            { n: "Apple Music", s: "苹果音乐", d: "苹果生态的音乐服务，无损音质", u: "https://music.apple.com", t: ["流媒体"] },
+            { n: "SoundCloud", s: "", d: "独立音乐人与原创作品的聚集地", u: "https://soundcloud.com", t: ["独立音乐"] },
+            { n: "NetEase Cloud Music", s: "网易云音乐", d: "评论区和歌单文化独一份", u: "https://music.163.com", t: ["流媒体"] },
+            { n: "QQ Music", s: "QQ音乐", d: "国内曲库最全的平台之一", u: "https://y.qq.com", t: ["流媒体"] },
+            { n: "KuGou Music", s: "酷狗音乐", d: "老牌音乐平台，歌曲与长音频资源丰富", u: "https://www.kugou.com", t: ["流媒体"] },
+            { n: "Kuwo Music", s: "酷我音乐", d: "在线音乐播放平台，榜单与电台齐全", u: "https://www.kuwo.cn", t: ["流媒体"] },
+            { n: "TIDAL", s: "潮汐", d: "主打高解析无损音质的音乐流媒体", u: "https://www.tidal.com", t: ["无损"] },
+            { n: "Bandcamp", s: "乐队营地", d: "直接向独立音乐人购买专辑的平台", u: "https://bandcamp.com", t: ["独立音乐"] }
+          ] },
+        { id: "ai", cn: "AI 工具", en: "AI Tools", icon: "spark", hue: "#0f766e",
+          desc: "主流 AI 助手与研究工具",
+          items: [
+            { n: "Muse", s: "", d: "Meta 的个人 AI 助手，能陪你把事真做完", u: "https://muse.ai", t: ["AI 助手"] },
+            { n: "ChatGPT", s: "", d: "OpenAI 的对话 AI", u: "https://chatgpt.com", t: ["AI 助手"] },
+            { n: "Gemini", s: "", d: "Google 的 AI 助手", u: "https://gemini.google.com", t: ["AI 助手"] },
+            { n: "NotebookLM", s: "", d: "Google 的 AI 笔记与研究助手，喂资料就能问答，还能生成音频概览", u: "https://notebook.google.com", t: ["AI 助手", "研究"] }
+          ] },
+        { id: "models", cn: "AI 模型", en: "AI Models", icon: "cpu", hue: "#2563eb",
+          desc: "各家大模型的官网与对话入口，国内外都收",
+          items: [
+            { n: "ChatGPT", s: "", d: "OpenAI 的对话模型，综合能力标杆", u: "https://chatgpt.com", t: ["大模型"] },
+            { n: "Muse", s: "", d: "Anthropic 出品，长文与代码见长", u: "https://claude.ai", t: ["大模型"] },
+            { n: "Gemini", s: "", d: "Google 的多模态大模型", u: "https://gemini.google.com", t: ["大模型"] },
+            { n: "Grok", s: "", d: "xAI 出品，与 X 平台打通", u: "https://grok.com", t: ["大模型"] },
+            { n: "Meta AI", s: "", d: "Meta 的开源路线助手（Llama 系列）", u: "https://www.meta.ai", t: ["大模型"] },
+            { n: "Le Chat", s: "", d: "法国 Mistral 的对话助手", u: "https://chat.mistral.ai", t: ["大模型"] },
+            { n: "Copilot", s: "", d: "微软的 AI 助手，接入 Office 生态", u: "https://copilot.com", t: ["大模型"] },
+            { n: "Perplexity", s: "", d: "AI 搜索问答，答案带出处", u: "https://www.perplexity.ai", t: ["大模型"] },
+            { n: "DeepSeek", s: "", d: "国产开源强模型，推理出圈", u: "https://www.deepseek.com", t: ["大模型"] },
+            { n: "Kimi", s: "", d: "月之暗面出品，长文档处理见长", u: "https://www.kimi.com", t: ["大模型"] },
+            { n: "千问", s: "通义千问", d: "阿里的大模型助手（原通义千问）", u: "https://www.qianwen.com", t: ["大模型"] },
+            { n: "豆包", s: "", d: "字节跳动出品，语音交互顺手", u: "https://www.doubao.com", t: ["大模型"] },
+            { n: "腾讯元宝", s: "", d: "腾讯出品，混元与 DeepSeek 双内核", u: "https://yuanbao.tencent.com", t: ["大模型"] },
+            { n: "智谱清言", s: "", d: "智谱 AI 的对话助手", u: "https://chatglm.cn", t: ["大模型"] },
+            { n: "海螺AI", s: "", d: "MiniMax 出品，多模态创作", u: "https://hailuoai.com", t: ["大模型"] },
+            { n: "Hugging Face", s: "", d: "全球最大的开源模型社区（抱抱脸）", u: "https://huggingface.co", t: ["模型社区"] },
+            { n: "魔搭 ModelScope", s: "", d: "阿里牵头的国产模型社区", u: "https://modelscope.cn", t: ["模型社区"] }
+          ] },
+        { id: "nodes", cn: "节点项目", en: "Node Projects", icon: "nodes", hue: "#b45309",
+          desc: "节点内核、客户端与脚本合集——只放项目页，不放节点地址",
+          items: [
+            { n: "cf-keystone", s: "基石", d: "自研的 Cloudflare Workers 节点微内核，本人的公开仓库", u: "https://github.com/shixiong-works/cf-keystone", t: ["自研", "Workers"] },
+            { n: "edgetunnel", s: "边缘隧道", d: "cmliu 出品，基于 CF Workers / Pages 的边缘隧道，带管理面板", u: "https://github.com/cmliu/edgetunnel", t: ["Workers", "面板"] },
+            { n: "sing-box", s: "", d: "新一代通用代理平台，自有盒子上的节点就跑着它", u: "https://github.com/SagerNet/sing-box", t: ["内核", "自有节点在用"] },
+            { n: "mihomo", s: "Clash Meta", d: "Clash Meta 内核，规则分流强大", u: "https://github.com/MetaCubeX/mihomo", t: ["内核"] },
+            { n: "Clash Verge Rev", s: "", d: "跨平台 Clash 图形客户端，颜值与功能兼备", u: "https://github.com/clash-verge-rev/clash-verge-rev", t: ["客户端"] },
+            { n: "v2rayN", s: "", d: "Windows 上最流行的代理客户端", u: "https://github.com/2dust/v2rayN", t: ["客户端"] },
+            { n: "v2rayNG", s: "", d: "安卓经典代理客户端", u: "https://github.com/2dust/v2rayNG", t: ["客户端", "安卓"] },
+            { n: "ClashMeta for Android", s: "", d: "安卓上的 Mihomo 内核客户端", u: "https://github.com/MetaCubeX/ClashMetaForAndroid", t: ["客户端", "安卓"] },
+            { n: "FlClash", s: "", d: "跨平台多内核代理客户端", u: "https://github.com/concord-net/FlClash", t: ["客户端"] },
+            { n: "NekoBox for Android", s: "", d: "安卓全协议代理客户端", u: "https://github.com/MatsuriDayo/NekoBoxForAndroid", t: ["客户端", "安卓"] },
+            { n: "Hiddify", s: "", d: "全平台一键代理客户端，新手友好", u: "https://github.com/hiddify/hiddify-app", t: ["客户端"] },
+            { n: "Amnezia VPN", s: "", d: "自建 VPN 客户端，抗封锁设计", u: "https://github.com/amnezia-vpn/amnezia-client", t: ["客户端", "VPN"] },
+            { n: "shadowsocks-rust", s: "", d: "轻量高性能的 Shadowsocks 实现", u: "https://github.com/shadowsocks/shadowsocks-rust", t: ["内核"] },
+            { n: "TUIC", s: "", d: "基于 QUIC 的低延迟协议实现", u: "https://github.com/tuic-protocol/tuic", t: ["协议"] },
+            { n: "subconverter", s: "订阅转换", d: "各格式订阅互相转换的工具", u: "https://github.com/tindy2013/subconverter", t: ["工具"] },
+            { n: "233boy/sing-box", s: "", d: "233boy 的 sing-box 一键安装与管理脚本，自动创建 REALITY", u: "https://github.com/233boy/sing-box", t: ["一键脚本"] },
+            { n: "Uptime Kuma", s: "", d: "自托管服务监控，盯着各个节点是否在线", u: "https://github.com/louislam/uptime-kuma", t: ["监控"] }
+          ] },
+        { id: "domains", cn: "免费域名", en: "Free Domains", icon: "globe", hue: "#0284c7",
+          desc: "零成本拿域名的渠道，公益与子域名平台",
+          items: [
+            { n: "EU.org", s: "", d: "1996 年运营至今的公益域名，xxx.eu.org 永久免费，人工审核", u: "https://nic.eu.org/", t: ["公益", "永久免费"] },
+            { n: "DNSHE", s: "", d: "免费子域名平台，ccwu.cc、us.ci 等后缀，可托管到 Cloudflare", u: "https://www.dnshe.com/", t: ["子域名"] },
+            { n: "FreeDNS", s: "", d: "afraid.org 的免费子域名与动态 DNS，共享域名池巨大", u: "https://freedns.afraid.org/", t: ["子域名", "DDNS"] },
+            { n: "DuckDNS", s: "", d: "免费动态 DNS，xxx.duckdns.org，家宽动态 IP 的好搭档", u: "https://www.duckdns.org", t: ["DDNS"] },
+            { n: "deSEC", s: "", d: "免费 DNS 托管服务，支持 DNSSEC，总部在德国", u: "https://desec.io", t: ["DNS 托管"] },
+            { n: "No-IP", s: "", d: "老牌动态 DNS，免费主机名定期确认一次即可续用", u: "https://www.noip.com", t: ["DDNS"] },
+            { n: "is-a.dev", s: "", d: "给开发者的免费 xxx.is-a.dev 子域名，通过 GitHub 申请", u: "https://www.is-a.dev", t: ["子域名", "开发者"] },
+            { n: "JS.ORG", s: "", d: "给 JavaScript 项目的免费 xxx.js.org 子域名，GitHub PR 申请", u: "https://js.org", t: ["子域名", "开发者"] },
+            { n: "20dragons", s: "", d: "可绑自有 NS 的免费子域名平台，4 字符以上标签免费", u: "https://www.20dragons.com", t: ["子域名"] },
+            { n: "FreeDomain.one", s: "", d: "带免费 SSL 的共享根免费域名", u: "https://freedomain.one", t: ["子域名"] },
+            { n: "Dynu", s: "", d: "免费额度较宽的动态 DNS，支持多个主机名", u: "https://www.dynu.com", t: ["DDNS"] },
+            { n: "nic.biz.ly", s: "", d: "免费 biz.ly 子域名，带邮件转发", u: "https://nic.biz.ly", t: ["子域名"] },
+            { n: "SEUS", s: "", d: "社区运营的免费域名平台，fs.kg、is-a.si 等后缀，积分注册，可申请开放 NS 委派", u: "https://s.eus", t: ["子域名", "社区"] },
+            { n: "Hurricane Electric DNS", s: "HE DNS", d: "老牌免费 DNS 托管，支持动态更新，稳定多年", u: "https://dns.he.net", t: ["DNS 托管"] },
+          ] },
+        { id: "vps", cn: "免费 VPS", en: "Free VPS", icon: "cloud", hue: "#4d7c0f",
+          desc: "大厂免费额度与免费主机，先到先得",
+          items: [
+            { n: "Oracle Cloud", s: "甲骨文云", d: "Always Free 永久免费额度，大厂免费层里最舍得的一家", u: "https://www.oracle.com/cloud/free/", t: ["永久免费"] },
+            { n: "AWS Free Tier", s: "亚马逊云", d: "12 个月免费套餐，外加一批常驻免费额度", u: "https://aws.amazon.com/free", t: ["免费套餐"] },
+            { n: "Google Cloud", s: "谷歌云", d: "免费层含常驻免费的微型实例与试用额度", u: "https://cloud.google.com/free", t: ["免费层"] },
+            { n: "Microsoft Azure", s: "微软云", d: "免费账户，含一年热门服务与常驻免费服务", u: "https://azure.microsoft.com/free", t: ["免费账户"] },
+            { n: "Serv00", s: "", d: "波兰免费主机，带 SSH 与进程运行权限，免费主机里的天花板", u: "https://www.serv00.com/", t: ["免费主机"] },
+            { n: "Openworld", s: "", d: "免费 VPS 盒子，本人的自有节点就跑在它上面", u: "https://openworld.eu.org", t: ["免费盒子"] },
+            { n: "Solare", s: "", d: "真 KVM 免费主机，注册给 5GB 内存；VPS 节点需积分解锁（洛杉矶 200 Sun）", u: "https://me.solare.cc/r/8reug2k9", t: ["真 KVM", "积分解锁"] },
+            { n: "GitHub Codespaces", s: "", d: "浏览器里的云端开发环境，每月有免费额度，临时折腾够用", u: "https://github.com/features/codespaces", t: ["云端环境"] },
+            { n: "natbox", s: "", d: "独立小厂 NAT VPS，免费试用一个月，名额靠频道放号", u: "https://natbox.io", t: ["免费试用"] },
+            { n: "Botkeep", s: "", d: "免费应用与机器人托管，512MB 免费额度、24/7 运行", u: "https://botkeep.cloud", t: ["免费托管"] },
+            { n: "Cloudflare Workers", s: "", d: "全球边缘运行的函数与静态托管，免费版每天 10 万次请求", u: "https://workers.cloudflare.com", t: ["边缘托管"] },
+            { n: "Render", s: "", d: "免费 Web 服务与静态站托管，闲置会休眠", u: "https://render.com", t: ["免费托管"] },
+            { n: "Railway", s: "", d: "从代码仓库一键部署的应用平台，免费版有月度用量", u: "https://railway.com", t: ["免费托管"] },
+            { n: "alwaysdata", s: "", d: "法国老牌多语言应用托管，免费版 1GB 空间", u: "https://www.alwaysdata.com", t: ["免费托管"] },
+            { n: "PythonAnywhere", s: "", d: "在线 Python 运行与网站托管平台", u: "https://www.pythonanywhere.com", t: ["免费托管"] }
+          ] },
+        { id: "deploy", cn: "VPS 部署汇总", en: "Deploy Collection", icon: "terminal", hue: "#475569",
+          desc: "GitHub 上的节点内核、面板、一键脚本与测评工具大收集——只收集，不逐一验真",
+          items: [
+            { n: "sing-box", s: "", d: "通用代理平台，一个内核吃下几乎所有主流协议", u: "https://github.com/SagerNet/sing-box", t: ["内核"] },
+            { n: "Xray-core", s: "", d: "Project X 核心，VLESS 与 REALITY 的出处", u: "https://github.com/XTLS/Xray-core", t: ["内核"] },
+            { n: "v2ray-core", s: "", d: "v2fly 维护的经典核心，VMess 的老家", u: "https://github.com/v2fly/v2ray-core", t: ["内核"] },
+            { n: "Hysteria 2", s: "", d: "基于 QUIC 的高速代理，弱网环境表现出色", u: "https://github.com/HyNetworks/hysteria", t: ["内核"] },
+            { n: "WireGuard", s: "", d: "极简、高速的现代 VPN 协议，官网含各平台客户端", u: "https://www.wireguard.com", t: ["VPN"] },
+            { n: "Algo VPN", s: "", d: "在云服务器上一键自建 WireGuard / IPsec VPN", u: "https://github.com/trailofbits/algo", t: ["VPN", "一键脚本"] },
+            { n: "3x-ui", s: "", d: "Xray 多协议多用户管理面板，带流量统计", u: "https://github.com/MHSanaei/3x-ui", t: ["面板"] },
+            { n: "Hiddify-Manager", s: "", d: "支持 20 多种协议的多用户面板，一键安装", u: "https://github.com/hiddify/Hiddify-Manager", t: ["面板"] },
+            { n: "Marzban", s: "", d: "基于 Xray 的多节点代理管理面板，带 REST API", u: "https://github.com/Gozargah/Marzban", t: ["面板"] },
+            { n: "sing-box-yg", s: "甬哥精装桶", d: "sing-box 多协议共存一键脚本，回车几下就装完", u: "https://github.com/yonggekkk/sing-box-yg", t: ["一键脚本"] },
+            { n: "fscarmen/sing-box", s: "全家桶", d: "sing-box 全家桶，十余种协议加 Argo 隧道一键部署", u: "https://github.com/fscarmen/sing-box", t: ["一键脚本"] },
+            { n: "ArgoX", s: "", d: "Xray 加 Cloudflare Argo 隧道的一键多协议脚本", u: "https://github.com/fscarmen/argox", t: ["一键脚本"] },
+            { n: "eooce/Sing-box", s: "老王脚本", d: "老王四合一脚本，VPS 与 Serv00 都能装", u: "https://github.com/eooce/Sing-box", t: ["一键脚本"] },
+            { n: "233boy/v2ray", s: "", d: "老牌 V2Ray 一键安装与管理脚本，新手友好", u: "https://github.com/233boy/v2ray", t: ["一键脚本"] },
+            { n: "1Panel", s: "", d: "开源 Linux 服务器管理面板，建站、Docker、备份一站搞定", u: "https://github.com/1Panel-dev/1Panel", t: ["服务器面板"] },
+            { n: "aaPanel", s: "宝塔国际版", d: "宝塔的国际版，图形化管理网站与服务器", u: "https://www.aapanel.com", t: ["服务器面板"] },
+            { n: "Coolify", s: "", d: "自托管 PaaS，在自己的服务器上跑出 Vercel 的体验", u: "https://github.com/coollabsio/coolify", t: ["服务器面板", "PaaS"] },
+            { n: "Dokploy", s: "", d: "开源自托管部署平台，应用与数据库一键上线", u: "https://github.com/Dokploy/dokploy", t: ["服务器面板", "PaaS"] },
+            { n: "Portainer", s: "", d: "Docker 图形化管理面板，容器状态一目了然", u: "https://www.portainer.io", t: ["服务器面板", "Docker"] },
+            { n: "ecs", s: "融合怪测评", d: "VPS 综合测评脚本：性能、IP 质量、流媒体解锁一网打尽", u: "https://github.com/spiritLHLS/ecs", t: ["测评脚本"] },
+            { n: "NodeQuality", s: "", d: "一条命令生成一份好看的 VPS 体检报告", u: "https://github.com/LloydAsp/NodeQuality", t: ["测评脚本"] },
+            { n: "YABS", s: "", d: "老牌 VPS 性能跑分脚本，海外社区的通用语言", u: "https://github.com/masonr/yet-another-bench-script", t: ["测评脚本"] },
+            { n: "bench.sh", s: "", d: "秋水逸冰的经典测评脚本，出自 teddysun 的 across 仓库", u: "https://github.com/teddysun/across", t: ["测评脚本"] },
+            { n: "v2ray-agent", s: "八合一脚本", d: "mack-a 的多内核八合一一键脚本", u: "https://github.com/mack-a/v2ray-agent", t: ["一键脚本"] },
+            { n: "wg-easy", s: "", d: "WireGuard 带网页界面的管理面板", u: "https://github.com/wg-easy/wg-easy", t: ["VPN", "面板"] },
+            { n: "HestiaCP", s: "", d: "轻量开源建站控制面板", u: "https://github.com/hestiacp/hestiacp", t: ["服务器面板"] },
+            { n: "CasaOS", s: "", d: "优雅的开源个人云系统，家用服务器的好门面", u: "https://github.com/IceWhaleTech/CasaOS", t: ["个人云"] },
+            { n: "Nezha Monitoring", s: "哪吒监控", d: "轻量服务器监控探针，多台机器一屏看全", u: "https://github.com/nezhahq/nezha", t: ["监控"] },
+            { n: "Beszel", s: "", d: "轻量服务器监控，自带告警", u: "https://github.com/henrygd/beszel", t: ["监控"] },
+            { n: "Netdata", s: "", d: "实时性能监控大盘，指标细到进程级", u: "https://github.com/netdata/netdata", t: ["监控"] }
+          ] },
+        { id: "iptools", cn: "网络工具", en: "IP & Network Tools", icon: "radar", hue: "#0891b2",
+          desc: "查 IP、查纯净度、查泄漏——验节点、验出口先过这几关",
+          items: [
+            { n: "IP.SB", s: "", d: "IP 与域名解析查询，归属、ASN 与解析记录一个框查清", u: "https://ip.sb", t: ["IP 查询"] },
+            { n: "Ping0", s: "", d: "IP 纯净度与风险检测，节点圈验 IP 的常用站", u: "https://ping0.cc", t: ["纯净度"] },
+            { n: "IPPure", s: "", d: "IP 纯净度查询，看这个 IP 干不干净", u: "https://ippure.com", t: ["纯净度"] },
+            { n: "IPCheck.ing", s: "", d: "IP 质量与欺诈分检测，一站式 IP 工具箱", u: "https://ipcheck.ing", t: ["质量检测"] },
+            { n: "Scamalytics", s: "", d: "IP 欺诈风险评分，电商与支付风控也在用", u: "https://scamalytics.com", t: ["风险评分"] },
+            { n: "IPinfo", s: "", d: "IP 归属地与 ASN 查询，老牌 IP 数据库", u: "https://ipinfo.io", t: ["归属查询"] },
+            { n: "Whoer", s: "", d: "匿名度与浏览器指纹检测，给你的伪装打分", u: "https://whoer.net", t: ["指纹检测"] },
+            { n: "DNS Leak Test", s: "", d: "DNS 泄漏检测，看请求有没有漏给本地运营商", u: "https://dnsleaktest.com", t: ["泄漏检测"] },
+            { n: "BrowserLeaks", s: "", d: "浏览器指纹与 WebRTC 泄漏检测，逐项列清", u: "https://browserleaks.com", t: ["泄漏检测"] },
+            { n: "WhatIsMyIPAddress", s: "", d: "出口 IP 查询，打开就看到当前公网地址", u: "https://whatismyipaddress.com", t: ["IP 查询"] },
+            { n: "Cloudflare Speed Test", s: "", d: "Cloudflare 官方测速，下载、上传、延迟与抖动一页看清", u: "https://speed.cloudflare.com", t: ["测速"] },
+            { n: "Test IPv6", s: "", d: "一键检测 IPv6 连通性与就绪程度", u: "https://test-ipv6.com", t: ["IPv6 检测"] },
+          ] },
+        { id: "create", cn: "创作工具", en: "Creator Tools", icon: "clapper", hue: "#ea580c",
+          desc: "做视频、做音乐的工具与在线平台",
+          items: [
+            { n: "剪映专业版", s: "Jianying Pro", d: "抖音同门的剪辑软件，中文友好、上手快", u: "https://www.jianying.com", t: ["视频剪辑"] },
+            { n: "CapCut", s: "", d: "剪映国际版，海外平台发片常用", u: "https://www.capcut.com", t: ["视频剪辑"] },
+            { n: "DaVinci Resolve", s: "达芬奇", d: "免费版就很能打的专业剪辑与调色软件", u: "https://www.blackmagicdesign.com/products/davinciresolve", t: ["视频剪辑", "调色"] },
+            { n: "OBS Studio", s: "", d: "录屏与直播推流的开源标杆", u: "https://obsproject.com", t: ["录屏", "直播"] },
+            { n: "FFmpeg", s: "", d: "音视频处理的瑞士军刀，转码剪切全靠它", u: "https://ffmpeg.org", t: ["命令行"] },
+            { n: "HandBrake", s: "", d: "开源视频转码压制工具，免费无广告", u: "https://handbrake.fr", t: ["转码"] },
+            { n: "Canva", s: "可画", d: "在线设计平台，封面与短视频模板丰富", u: "https://www.canva.com", t: ["在线平台", "设计"] },
+            { n: "Runway", s: "", d: "AI 视频生成与编辑平台", u: "https://runway.com", t: ["AI 视频"] },
+            { n: "Kling AI", s: "可灵", d: "快手出品的 AI 视频生成大模型", u: "https://kling.ai", t: ["AI 视频"] },
+            { n: "Suno", s: "", d: "一句话生成带人声的完整歌曲", u: "https://suno.com", t: ["AI 音乐"] },
+            { n: "Udio", s: "", d: "AI 音乐生成平台，输入描述出成品", u: "https://www.udio.com", t: ["AI 音乐"] },
+            { n: "必剪", s: "BCut", d: "B 站官方剪辑工具，可一键投稿 B 站", u: "https://bcut.bilibili.cn", t: ["视频剪辑"] },
+            { n: "Adobe Premiere Pro", s: "", d: "Adobe 专业视频剪辑软件，行业标准之一", u: "https://www.adobe.com/products/premiere.html", t: ["视频剪辑"] },
+            { n: "Shotcut", s: "肖特卡特", d: "免费开源的跨平台视频剪辑软件", u: "https://shotcut.org", t: ["视频剪辑", "开源"] },
+            { n: "ElevenLabs", s: "", d: "AI 配音平台，文字转语音与声音克隆", u: "https://elevenlabs.io", t: ["AI 配音"] },
+            { n: "Photopea", s: "", d: "浏览器里的免费修图工具，完整支持 PSD，像个在线版 Photoshop", u: "https://www.photopea.com", t: ["在线平台", "修图"] },
+            { n: "Audacity", s: "", d: "免费开源音频编辑器，录音、剪辑、降噪都够用", u: "https://www.audacityteam.org", t: ["音频编辑"] },
+          ] },
+        { id: "repair", cn: "家电维修", en: "Appliance Repair", icon: "wrench", hue: "#78716c",
+          desc: "维修技术资料、图纸与师傅们的社区",
+          items: [
+            { n: "iFixit", s: "", d: "全球最大的免费维修指南库，家电、手机、电脑全都有图解步骤", u: "https://www.ifixit.com", t: ["维修指南"] },
+            { n: "电子发烧友", s: "Elecfans", d: "电子技术社区，电路原理与维修资料齐全", u: "https://www.elecfans.com", t: ["电子技术"] },
+            { n: "中国家电网", s: "CHEAA", d: "家电行业门户，产品与售后维修信息", u: "https://www.cheaa.com", t: ["行业资讯"] },
+            { n: "迅维网", s: "Chinafix", d: "芯片级维修论坛，主攻电脑、手机主板级维修", u: "https://www.chinafix.com", t: ["论坛", "芯片级"] },
+            { n: "《家电维修》技术论坛", s: "JDwx", d: "老牌家电维修论坛，故障代码与维修案例全", u: "https://www.jdwx.cn", t: ["论坛"] },
+            { n: "电子技术论坛", s: "Dzdu", d: "电子维修论坛，含各品牌空调故障代码", u: "https://www.dzdu.com", t: ["论坛", "故障代码"] },
+            { n: "制冷百科", s: "HVACR", d: "制冷暖通技术百科，原理与故障诊断", u: "https://bao.hvacr.cn", t: ["制冷", "百科"] },
+            { n: "中国家电维修网", s: "", d: "2001 年建站的家电维修行业门户", u: "https://www.3811111.com", t: ["行业门户"] },
+            { n: "维客暖通网", s: "VK HVACR", d: "暖通行业网，含品牌售后政策汇总", u: "https://www.vkhvacr.com", t: ["暖通"] }
+          ] }
+      ];
+
+      /* 常用直达：引用现有条目（分类 id + 条目名），不新增条目 */
+      var QUICK = [
+        ["video", "YouTube"], ["ai", "ChatGPT"], ["ai", "Muse"], ["ai", "Gemini"],
+        ["music", "Spotify"], ["video", "TikTok"]
+      ];
+
+      /* 推荐位内容：独立字段，以后轮换只改这里 */
+      var SPOTLIGHT = {
+        badge: "推荐",
+        n: "Muse",
+        s: "AI 搭档",
+        hue: "#0f766e",
+        desc: '把 AI 搭档带回家：用邀请码 <span class="spot-code">L7CS8K</span> 加入，新用户 48 小时内兑换，<b>双方各得 10 亿 tokens</b>',
+        code: "L7CS8K",
+        copyLabel: "复制邀请码"
+      };
+
+      /* 条目卡标签：免费 / 需注册 / 需信用卡 / 已验证·12月，按类目与条目名判定 */
+      var CARD_REQUIRED = { "Oracle Cloud": true, "Google Cloud": true, "AWS Free Tier": true, "Microsoft Azure": true };
+      var REG_CATS = { video: true, music: true, ai: true };
+      var REG_ITEMS = { "Canva": true, "Runway": true, "Kling AI": true, "Suno": true, "Udio": true, "ElevenLabs": true };
+      function badgeFor(item, cat) {
+        if (cat.id === "domains") return { txt: "免费", cls: "free" };
+        if (cat.id === "vps") {
+          return CARD_REQUIRED[item.n] ? { txt: "需信用卡", cls: "card" } : { txt: "免费", cls: "free" };
+        }
+        if (REG_CATS[cat.id] || REG_ITEMS[item.n]) return { txt: "需注册", cls: "reg" };
+        return { txt: "已验证·12月", cls: "ver" };
+      }
+
+      /* 大分类子分组：仅节点项目与 VPS 部署汇总，未列明的条目归默认组 */
+      var GROUPS = {
+        nodes: {
+          order: ["脚本", "面板", "客户端"],
+          en: { "脚本": "Scripts", "面板": "Panels", "客户端": "Clients" },
+          def: "脚本",
+          map: {
+            "edgetunnel": "面板", "Uptime Kuma": "面板",
+            "mihomo": "客户端", "Clash Verge Rev": "客户端", "v2rayN": "客户端", "v2rayNG": "客户端",
+            "ClashMeta for Android": "客户端", "FlClash": "客户端", "NekoBox for Android": "客户端",
+            "Hiddify": "客户端", "Amnezia VPN": "客户端"
+          }
+        },
+        deploy: {
+          order: ["一键脚本", "面板", "监控"],
+          en: { "一键脚本": "One-Click Scripts", "面板": "Panels", "监控": "Monitoring" },
+          def: "一键脚本",
+          map: {
+            "3x-ui": "面板", "Hiddify-Manager": "面板", "Marzban": "面板", "1Panel": "面板",
+            "aaPanel": "面板", "Coolify": "面板", "Dokploy": "面板", "Portainer": "面板",
+            "wg-easy": "面板", "HestiaCP": "面板", "CasaOS": "面板",
+            "Nezha Monitoring": "监控", "Beszel": "监控", "Netdata": "监控"
+          }
+        }
+      };
+      function groupOf(cat, item) {
+        var g = GROUPS[cat.id];
+        if (!g) return null;
+        return g.map[item.n] || g.def;
+      }
+
+      var app = document.getElementById("app");
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      function totalItems() {
+        return CATS.reduce(function (a, c) { return a + c.items.length; }, 0);
+      }
+      document.getElementById("topstat").innerHTML =
+        "<b>" + CATS.length + "</b> 个板块 · <b>" + totalItems() + "</b> 个条目";
+      function catById(id) {
+        for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i];
+        return null;
+      }
+      function monoText(item) {
+        var ch = (item.n || "?").trim().charAt(0);
+        return /[a-zA-Z]/.test(ch) ? ch.toUpperCase() : ch;
+      }
+      function slotCard() {
+        return '<div class="slot-card"><span class="plus">+</span>' +
+          '<span class="s-cn">虚位以待</span><span class="s-en">Coming Soon</span></div>';
+      }
+      function itemCard(item, cat, showCat) {
+        var b = badgeFor(item, cat);
+        var tags = '<span class="badge ' + b.cls + '">' + b.txt + "</span>" +
+          (item.t || []).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("");
+        if (showCat) tags = '<span class="tag cat-tag">' + esc(cat.cn) + "</span>" + tags;
+        var inner =
+          '<span class="mono" style="background:' + cat.hue + '1a;color:' + cat.hue + '">' + esc(monoText(item)) + "</span>" +
+          '<span class="item-main">' +
+            '<span class="item-name">' + esc(item.n) +
+              (item.s ? '<span class="sub">' + esc(item.s) + "</span>" : "") +
+            "</span>" +
+            '<span class="item-desc">' + esc(item.d) + "</span>" +
+            (tags ? '<span class="item-tags">' + tags + "</span>" : "") +
+          "</span>";
+        if (item.soon) {
+          return '<div class="item-card">' + inner +
+            '<span class="tag" style="flex:none">即将上线</span></div>';
+        }
+        return '<a class="item-card" href="' + esc(item.u) + '" target="_blank" rel="noopener noreferrer">' +
+          inner + '<span class="item-arrow">' + ICONS.arrow + "</span></a>";
+      }
+
+      function homeView() {
+        var chips = CATS.map(function (c) {
+          return '<button class="chip" data-go="' + c.id + '"><span class="dot" style="background:' + c.hue + '"></span>' + esc(c.cn) + "</button>";
+        }).join("");
+        var cards = CATS.map(function (c) {
+          return '<button class="cat-card" data-go="' + c.id + '">' +
+            '<span class="cat-ico" style="background:' + c.hue + '1a;color:' + c.hue + '">' + ICONS[c.icon] + "</span>" +
+            '<span class="cat-cn">' + esc(c.cn) + "</span>" +
+            '<span class="cat-en">' + esc(c.en) + "</span>" +
+            '<span class="cat-desc">' + esc(c.desc) + "</span>" +
+            '<span class="cat-foot"><span class="cat-count"><b>' + c.items.length + "</b> 个条目</span>" +
+            '<span class="cat-arrow">' + ICONS.chev + "</span></span>" +
+          "</button>";
+        }).join("");
+        var quick = QUICK.map(function (q) {
+          var c = catById(q[0]);
+          if (!c) return "";
+          var found = null;
+          c.items.forEach(function (x) { if (x.n === q[1]) found = x; });
+          if (!found || !found.u) return "";
+          return '<a class="quick-link" href="' + esc(found.u) + '" target="_blank" rel="noopener noreferrer">' +
+            '<span class="qmono" style="background:' + c.hue + '1a;color:' + c.hue + '">' + esc(monoText(found)) + "</span>" +
+            esc(found.n) + "</a>";
+        }).join("");
+        return '<div class="view">' +
+          '<section class="hero">' +
+            "<h1>拾雄导航<span class=\"en\">shixiong Navigator</span></h1>" +
+            "<p>把散落各处的好东西分门别类收在一处：节点与部署、免费域名与 VPS、影音与创作、维修技术——点开任意板块，里面是一张张独立卡片。</p>" +
+            '<form class="searchbox" id="websearch" role="search">' +
+              '<span class="engine-toggle" role="group" aria-label="选择搜索引擎">' +
+                '<button type="button" class="engine-btn active" data-engine="google">Google</button>' +
+                '<button type="button" class="engine-btn" data-engine="bing">必应</button>' +
+              "</span>" +
+              '<input id="q" type="search" placeholder="输入关键词，搜全网…" autocomplete="off" aria-label="搜索关键词" />' +
+              '<button class="search-go" type="submit">搜索</button>' +
+            "</form>" +
+            '<div class="quick">' +
+              '<div class="quick-head"><span class="quick-title">常用直达</span><span class="en">Quick Access</span>' +
+              '<button class="lucky-btn" id="lucky" type="button">' + ICONS.shuffle + "随机传送</button></div>" +
+              '<div class="quick-links">' + quick + "</div>" +
+            "</div>" +
+            '<div class="chips">' + chips + "</div>" +
+          "</section>" +
+          '<div id="home-body">' +
+            '<div class="sec-label"><h2>全部分类</h2><span class="en">All Categories</span>' +
+            '<span class="count">' + CATS.length + " 个板块 · " + totalItems() + ' 个条目</span></div>' +
+            '<div class="cat-grid">' + cards + "</div>" +
+          "</div>" +
+        "</div>";
+      }
+
+      /* 推荐位：样式与普通条目卡一致，仅多一个「推荐」角标；内容在 SPOTLIGHT 字段里轮换 */
+      function spotSlot() {
+        var sp = SPOTLIGHT;
+        return '<aside class="spot-card" aria-label="推荐">' +
+          '<span class="spot-badge">' + esc(sp.badge) + "</span>" +
+          '<span class="mono" style="background:' + sp.hue + '1a;color:' + sp.hue + '">M</span>' +
+          '<span class="item-main">' +
+            '<span class="item-name">' + esc(sp.n) +
+              '<span class="sub">' + esc(sp.s) + "</span>" +
+            "</span>" +
+            '<span class="spot-desc">' + sp.desc + "</span>" +
+          "</span>" +
+          '<button class="spot-copy" id="spotcopy" type="button">' + esc(sp.copyLabel) + "</button>" +
+        "</aside>";
+      }
+
+      function detailView(cat) {
+        var g = GROUPS[cat.id];
+        var body;
+        if (g) {
+          body = g.order.map(function (gname) {
+            var items = cat.items.filter(function (it) { return groupOf(cat, it) === gname; });
+            if (!items.length) return "";
+            return '<div class="group-label"><h3>' + esc(gname) + '</h3><span class="en">' + esc(g.en[gname]) + "</span>" +
+              '<span class="count">' + items.length + ' 个条目</span></div>' +
+              '<div class="item-grid group-grid">' +
+              items.map(function (it) { return itemCard(it, cat, false); }).join("") + "</div>";
+          }).join("") +
+          '<div class="item-grid group-grid">' + slotCard() + slotCard() + "</div>";
+        } else {
+          body = '<div class="item-grid">' +
+            cat.items.map(function (it) { return itemCard(it, cat, false); }).join("") +
+            slotCard() + slotCard() + "</div>";
+        }
+        return '<div class="view">' +
+          '<div style="padding-top:22px"><button class="back-btn" id="back">' + ICONS.back + "全部板块 · All</button></div>" +
+          '<div class="detail-head">' +
+            '<span class="cat-ico" style="background:' + cat.hue + '1a;color:' + cat.hue + '">' + ICONS[cat.icon] + "</span>" +
+            "<div><h2>" + esc(cat.cn) + '</h2><div class="en">' + esc(cat.en) + "</div>" +
+            "<p>" + esc(cat.desc) + " · 共 " + cat.items.length + ' 个条目</p></div>' +
+          "</div>" +
+          spotSlot() +
+          body +
+        "</div>";
+      }
+
+      function render() {
+        var hash = location.hash || "#/";
+        var m = hash.match(/^#\/c\/([a-z]+)$/);
+        if (m && catById(m[1])) {
+          app.innerHTML = detailView(catById(m[1]));
+          var back = document.getElementById("back");
+          back.addEventListener("click", function () { location.hash = "#/"; });
+          var copyBtn = document.getElementById("spotcopy");
+          copyBtn.addEventListener("click", function () {
+            function done() {
+              copyBtn.textContent = "已复制 ✓";
+              setTimeout(function () { copyBtn.textContent = SPOTLIGHT.copyLabel; }, 1800);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(SPOTLIGHT.code).then(done, done);
+            } else {
+              var ta = document.createElement("textarea");
+              ta.value = SPOTLIGHT.code;
+              document.body.appendChild(ta);
+              ta.select();
+              try { document.execCommand("copy"); } catch (e) {}
+              document.body.removeChild(ta);
+              done();
+            }
+          });
+        } else {
+          app.innerHTML = homeView();
+          var form = document.getElementById("websearch");
+          var q = document.getElementById("q");
+          var engine = "google";
+          form.querySelectorAll(".engine-btn").forEach(function (b) {
+            b.addEventListener("click", function () {
+              engine = b.getAttribute("data-engine");
+              form.querySelectorAll(".engine-btn").forEach(function (x) {
+                x.classList.toggle("active", x === b);
+              });
+              q.focus();
+            });
+          });
+          form.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var kw = q.value.trim();
+            if (!kw) { q.focus(); return; }
+            var base = engine === "bing"
+              ? "https://www.bing.com/search?q="
+              : "https://www.google.com/search?q=";
+            window.open(base + encodeURIComponent(kw), "_blank", "noopener");
+          });
+          app.querySelectorAll("[data-go]").forEach(function (el) {
+            el.addEventListener("click", function () { location.hash = "#/c/" + el.getAttribute("data-go"); });
+          });
+          var lucky = document.getElementById("lucky");
+          lucky.addEventListener("click", function () {
+            var pool = [];
+            CATS.forEach(function (c) {
+              c.items.forEach(function (it) { if (it.u) pool.push(it); });
+            });
+            if (!pool.length) return;
+            var pick = pool[Math.floor(Math.random() * pool.length)];
+            window.open(pick.u, "_blank", "noopener");
+          });
+        }
+        window.scrollTo(0, 0);
+      }
+      window.addEventListener("hashchange", render);
+      render();
+    </script>
+  </body>
+</html>
