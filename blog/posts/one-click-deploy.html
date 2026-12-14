@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>前端一键部署：点按钮把面板送上 Vercel · shixiong手记</title>
+<meta name="description" content="点按钮把 cf-keystone 管理面板一键部署到 Vercel：完整仓库地址、私有仓改名、框架 Other 等新手卡点一次说清。">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="site"><a href="../">shixiong手记</a></div>
+  <div class="tagline">脚踏实地，心安理得。记录打地基的过程。</div>
+  <nav>
+    <a href="../../">拾雄导航</a>
+    <a href="../">手记</a>
+  </nav>
+</header>
+<main>
+<article>
+  <p class="backrow"><a class="backbtn" href="../index.html">← 返回博客首页</a></p>
+  <h1>前端一键部署：点按钮把面板送上 Vercel</h1>
+  <div class="meta">2026-12-15 · 教程</div>
+  <h2>出处与直达链接</h2>
+  <p>面板仓库：<a href="https://github.com/shixiong-works/cf-keystone-panel">github.com/shixiong-works/cf-keystone-panel</a><br>
+  一键部署直达：<a href="https://vercel.com/new/clone?repository-url=https://github.com/shixiong-works/cf-keystone-panel&project-name=keystone-panel&repository-name=cf-keystone-panel">点这里直接进入 Vercel 导入</a><br>
+  后端仓库：<a href="https://github.com/shixiong-works/cf-keystone">github.com/shixiong-works/cf-keystone</a></p>
+
+  <p>先说结果：整个过程不用写代码、不用配构建，点按钮、确认两次，三秒部署完成，打开就是管理面板。下面几个点是实测时真卡住过的地方，提前知道就不会卡。</p>
+
+  <h2>点按钮之前，先备好两个账号</h2>
+  <p>需要一个 GitHub 账号和一个 Vercel 账号，Vercel 可以直接用 GitHub 登录。打开面板仓库 <a href="https://github.com/shixiong-works/cf-keystone-panel">cf-keystone-panel</a>，点说明里的黑色 Deploy with Vercel 按钮，就进入导入流程。</p>
+
+  <h2>导入框要填完整仓库地址，只填仓名会报错</h2>
+  <p>如果页面让你填仓库，填这一整串：<code>https://github.com/shixiong-works/cf-keystone-panel</code>。只填仓名 <code>cf-keystone-panel</code>，页面会报「无效的存储库 URL」，这不是你填错了项目，是它要的是完整地址。</p>
+
+  <h2>私有存储库名称换一个，别跟正式仓重名</h2>
+  <p>创建页面右边有个「私有存储库名称」，那是 Vercel 在你 GitHub 名下新建的副本仓。别用默认的 <code>cf-keystone-panel</code>，换个名字，比如 <code>keystone-panel-test</code>，以后一看就知道哪个是自己的、哪个是正式仓。</p>
+
+  <h2>项目建在谁名下，看 Vercel 连的是哪个 GitHub 号</h2>
+  <p>Vercel 连着哪个 GitHub 账号，项目和副本仓就建在那个账号下面。有多个号的人先确认连的是想用的那个，建错了再搬就麻烦了。</p>
+
+  <h2>框架选 Other，构建命令留空</h2>
+  <p>面板是纯静态页面，没有构建步骤。导入时框架选 Other，构建命令、安装命令都留空，仓库里的配置文件已经写好，页面上保持默认一路确认、点创建即可。</p>
+
+  <h2>部署完点「访问」，亲眼验一遍</h2>
+  <p>部署完成页点「访问」，打开面板确认两件事：能看到后端列表，订阅链接旁边有「显示二维码」按钮。两样都在，才算真部署成功，不是只看它说完成。</p>
+
+  <h2>想绑自己的域名，五步自己动手</h2>
+  <p>不绑域名也能用，只是 vercel.app 地址在某些网络下打开慢。想长期用，按这五步绑自己的域名：</p>
+  <p>1. 打开 Vercel 里这个项目的 Settings → Domains，输入想用的域名（比如 panel.你的域名），点 Add。<br>
+  2. Vercel 会告诉你要加一条 DNS 记录，一般是 CNAME 指向 cname.vercel-dns.com，以页面显示为准。<br>
+  3. 去域名 DNS 服务商加这条 CNAME；如果在 Cloudflare，代理状态选灰云（仅 DNS），不要开橙云代理。<br>
+  4. 回 Vercel 的 Domains 页面等验证和证书；一直待验证就点域名旁边的 Refresh 手动刷一次，不要干等。<br>
+  5. 验证通过后，用自己的域名打开面板即可。</p>
+
+  <h2>这条路和本地 exe 部署前端有什么区别</h2>
+  <p>这篇讲的是项目页按钮：访客自己点、自己在 Vercel 导入，适合照着教程自助部署。另一条路是本地 exe 里直接部署前端：填 Vercel 钥匙、一键送上去、面板地址直接显示在本地工具里，不用打开网页一步步点。那一版正在路上，做好了再单独写一篇。</p>
+
+  <h2>出处与直达链接</h2>
+  <p>面板仓库：<a href="https://github.com/shixiong-works/cf-keystone-panel">github.com/shixiong-works/cf-keystone-panel</a><br>
+  一键部署直达：<a href="https://vercel.com/new/clone?repository-url=https://github.com/shixiong-works/cf-keystone-panel&project-name=keystone-panel&repository-name=cf-keystone-panel">点这里直接进入 Vercel 导入</a><br>
+  后端仓库：<a href="https://github.com/shixiong-works/cf-keystone">github.com/shixiong-works/cf-keystone</a></p>
+
+  <p class="backrow backrow-foot"><a class="backbtn" href="../index.html">← 返回博客首页</a></p>
+
+  <section class="feedback">
+    <p>看完有想说的，或者发现哪里写错了，欢迎在下面留言。不方便公开说的，欢迎使用邮箱留言，一封一封看。</p>
+    <p><a href="mailto:sx@shixiong.is-a.si?subject=shixiong%E6%89%8B%E8%AE%B0%E5%8F%8D%E9%A6%88%EF%BC%9A%E5%89%8D%E7%AB%AF%E4%B8%80%E9%94%AE%E9%83%A8%E7%BD%B2">欢迎使用邮箱留言 →</a></p>
+  </section>
+
+  <section class="comments">
+    <h2>留言</h2>
+    <script src="https://giscus.app/client.js"
+        data-repo="shixiong-works/shixiong-blog"
+        data-repo-id="R_kgDOWS73GA"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOWS73GM4DNdqq"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+    </script>
+  </section>
+<p class="back"><a href="../">← 回到手记列表</a></p>
+</article>
+</main>
+<footer>
+  shixiong手记 · <a href="../../">拾雄导航</a><br>
+  说再见只为再次相见
+</footer>
+</div>
+</body>
+</html>

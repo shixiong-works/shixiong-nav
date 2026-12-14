@@ -50,3 +50,11 @@ figcaption{color:var(--muted);font-size:13px;text-align:center;margin-top:8px}
 .p-link{margin:14px 0 0;font-size:14px}
 .p-link a{color:var(--accent);text-decoration:none;font-weight:600}
 @media(prefers-color-scheme:dark){.p-bio{color:#c9cbd0}}
+
+.cat{display:inline-block;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:0 8px;font-size:12px;line-height:1.6;margin-left:6px;vertical-align:1px}
+
+/* 返回键：大按钮、好点、不误触 */
+.backrow{margin:0 0 20px}
+.backbtn{display:inline-block;padding:12px 22px;border:1.5px solid var(--accent);border-radius:999px;color:var(--accent);background:var(--card);text-decoration:none;font-size:16px;font-weight:700;line-height:1.4;min-height:48px}
+.backbtn:hover,.backbtn:active{background:var(--accent);color:#fff}
+.backrow-foot{margin:36px 0 0}

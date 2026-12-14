@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sing-box 客户端教程：把面板订阅导入，选节点开跑 · shixiong手记</title>
+<meta name="description" content="sing-box 官方客户端安装与订阅导入教程：配合 cf-keystone 面板下发的 sing-box 订阅链接，Windows、Android、iOS 手把手，TUN 与系统代理区别、常见卡点一次说清。">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="site"><a href="../">shixiong手记</a></div>
+  <div class="tagline">脚踏实地，心安理得。记录打地基的过程。</div>
+  <nav>
+    <a href="../../">拾雄导航</a>
+    <a href="../">手记</a>
+  </nav>
+</header>
+<main>
+<article>
+  <p class="backrow"><a class="backbtn" href="../index.html">← 返回博客首页</a></p>
+  <h1>sing-box 客户端教程：把面板订阅导入，选节点开跑</h1>
+  <div class="meta">2026-12-15 · 教程</div>
+  <p>一句话说清：sing-box 是个开源的代理客户端内核加官方图形界面，本身不带任何节点，节点从咱们 cf-keystone 面板下发的订阅链接来。这篇只讲怎么装官方版、怎么把订阅导进去、怎么选节点开跑。</p>
+  <p>版本先对齐：写这篇时官方最新正式版是 v1.14.9（2026-12-11 发布）。下载只认官方渠道：<a href="https://sing-box.sagernet.org">sing-box.sagernet.org</a> 和 GitHub 仓库 <a href="https://github.com/SagerNet/sing-box">SagerNet/sing-box</a> 的 Releases，别在不明网站下改名包。</p>
+
+  <h2>先在面板拿到 sing-box 专用订阅链接</h2>
+  <p>打开咱们的 cf-keystone 面板，订阅区有一行标着 sing-box，点它旁边的复制。注意：不要拿通用订阅链接往 sing-box 里塞，sing-box 官方客户端吃的是它自家格式的配置，面板已经单独备了一条 sing-box 链接，后端会按这个格式吐。链接里带着钥匙，相当于节点凭证，别公开分享。</p>
+
+  <h2>Windows 怎么装</h2>
+  <p>去 GitHub Releases 下载文件名以 SFW 开头的安装包，一般的 Intel/AMD 电脑选带 x64 的，ARM 笔记本选 arm64。文件名以 sing-box- 开头的是没有窗口的命令行版，新手别下错。装好打开，界面里找配置文件（Profiles），新建远程配置（Remote），把面板复制的 sing-box 链接粘进去，起个名字保存，它会自动把配置拉下来。</p>
+
+  <h2>Android 怎么装</h2>
+  <p>官方渠道三个：Google Play、F-Droid、GitHub Releases。GitHub 下 APK 的话，这几年的手机选 SFA 开头带 arm64-v8a 的，拿不准选 universal。装好打开，底部进配置文件，点加号选手动创建（Create Manually），类型选远程（Remote），名字随便起，地址粘面板的 sing-box 链接，自动更新保持开着，保存。第一次启动会弹 VPN 连接权限，必须允许，不允许隧道起不来。</p>
+
+  <h2>iOS 怎么装</h2>
+  <p>iPhone 用 App Store 里的 sing-box MT，需要非中国大陆区的 Apple 账号才能搜到下载，系统要 iOS 15 以上。装好后同样是配置文件里新建远程配置，粘面板的 sing-box 链接。已经在用小火箭的朋友不用换，小火箭导入通用订阅链接一样跑；sing-box 的长处是规则和 TUN 更细，适合想折腾分流的人。</p>
+
+  <h2>选节点与启动</h2>
+  <p>配置拉下来后选中它，点启动。节点选择在配置自带的选择器里，面板订阅里有几个入口就能选几个，延迟低的优先。换节点不用重新导入订阅，面板那边增删入口后，客户端这边等自动更新或手动刷新配置就会跟上。</p>
+
+  <h2>TUN 和系统代理有什么区别</h2>
+  <p>系统代理只管听话的软件，浏览器这类会走代理，不认系统代理的软件和游戏流量就绕过去了。TUN 是在系统里建一张虚拟网卡，全机流量都先过它，再按规则分流，覆盖最全，但要管理员或 VPN 权限，Windows 上第一次开会弹授权。日常上网系统代理够用；要全机接管、游戏也走，才开 TUN。手机上没有这个选择，官方客户端走的就是 VPN 通道，相当于 TUN。</p>
+
+  <h2>常见卡点</h2>
+  <p>订阅拉不到：先分清是链接错还是网络错。粘的是不是面板 sing-box 那一行、链接有没有被聊天软件截断；当前网络本身能不能打开面板。拉不到时先用别的网络或已有节点把配置拉下来再说。</p>
+  <p>导入成功但启动报错：多半是版本太旧读不懂新配置，更新到官方最新版再试；或者配置里有旧格式字段，面板订阅是按新版生成的，别拿多年前的旧链接混用。</p>
+  <p>TUN 开不起来：Windows 检查是不是没给管理员权限、有没有其他代理软件的 TUN 占着；手机检查 VPN 权限有没有被拒，拒了去系统设置里重新允许。同一时间只开一个客户端的 TUN，两个一起开必打架。</p>
+  <p>和小火箭的区别：一句话，小火箭是 iOS 上省心的成品，通用链接扫码就跑；sing-box 是全平台开源内核，规则自由度高，但要吃它自家格式的订阅。咱们面板两条链接都备了，用哪个顺手用哪个，节点是同一批。</p>
+
+  <h2>出处与直达链接</h2>
+  <p>sing-box 官方站：<a href="https://sing-box.sagernet.org">sing-box.sagernet.org</a><br>
+  sing-box 官方仓库与下载：<a href="https://github.com/SagerNet/sing-box">github.com/SagerNet/sing-box</a><br>
+  咱们的面板仓库：<a href="https://github.com/shixiong-works/cf-keystone-panel">github.com/shixiong-works/cf-keystone-panel</a><br>
+  后端仓库：<a href="https://github.com/shixiong-works/cf-keystone">github.com/shixiong-works/cf-keystone</a></p>
+
+  <p class="backrow backrow-foot"><a class="backbtn" href="../index.html">← 返回博客首页</a></p>
+
+  <section class="feedback">
+    <p>看完有想说的，或者发现哪里写错了，欢迎在下面留言。不方便公开说的，欢迎使用邮箱留言，一封一封看。</p>
+    <p><a href="mailto:sx@shixiong.is-a.si?subject=shixiong%E6%89%8B%E8%AE%B0%E5%8F%8D%E9%A6%88%EF%BC%9Asing-box%20%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%95%99%E7%A8%8B">欢迎使用邮箱留言 →</a></p>
+  </section>
+
+  <section class="comments">
+    <h2>留言</h2>
+    <script src="https://giscus.app/client.js"
+        data-repo="shixiong-works/shixiong-blog"
+        data-repo-id="R_kgDOWS73GA"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOWS73GM4DNdqq"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="preferred_color_scheme"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+    </script>
+  </section>
+<p class="back"><a href="../">← 回到手记列表</a></p>
+</article>
+</main>
+<footer>
+  shixiong手记 · <a href="../../">拾雄导航</a><br>
+  说再见只为再次相见
+</footer>
+</div>
+</body>
+</html>
